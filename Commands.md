@@ -24,19 +24,31 @@ Effects and attributes take short ids (`speed`, `scale`) or full ones (`minecraf
 ## Your own
 
 ```java
-Commands.register("heal", (source, args) -> {
-    if (!Commands.requireOp(source, "heal")) return; // tells the sender
+Commands.register("heal", Commands.Access.OPERATORS, (source, args) -> {
     String target = args.length > 0 ? args[0] : "@s";
     for (PlayerEntity player : Commands.targets(source, target)) {
         player.health = Attributes.maxHealth(player);
         source.reply("§aHealed " + player.name);
     }
-});
+}).usage("/heal [player]");
 ```
 
 - `args` are the words after the command name.
+- `Access.OPERATORS` limits the command to operators, the console and the singleplayer world owner. Leave it out for a command everyone may use. A command with both kinds of subcommands registers for everyone and calls `Commands.requireOp(source, name)` in the operator ones.
+- `usage(...)` is what help shows. It defaults to `/name`.
 - Register from your `InitEvent` listener, on both sides. Singleplayer runs commands on the client, and a dedicated server runs them on the server.
 - Names are case-insensitive. Commands nobody registered are left to vanilla and other mods.
+
+## With Retro Commands
+
+When [Retro Commands](https://modrinth.com/mod/retrocommands) is installed, it runs every command and Scarlet Lib's own chat and console hooks stand down. Commands registered here are added to it, so you don't have to do anything:
+
+- Retro Commands checks permissions. Non-operators get its "not found" reply for `Access.OPERATORS` commands.
+- They show in its `/help`, and `/help <name>` prints their usage lines.
+- Its config can disable them.
+- If Retro Commands has a command with the same name, its own wins and yours isn't added. A warning goes to the log.
+
+Retro Commands needs Java 21.
 
 ### Helpers
 
