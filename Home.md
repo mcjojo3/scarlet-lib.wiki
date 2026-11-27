@@ -14,6 +14,7 @@ Mod id `scarlet_lib`, package `mc.sayda.scarlet_lib`.
 | [Body Size](Body-Size) | Player hitbox, eye height and model size |
 | [Visibility](Visibility) | Who can see whom |
 | [Commands](Commands) | `/effect`, `/attribute` and registering your own |
+| [Configuration](Configuration) | Switching off the HUD and food changes; `AlwaysEdible` |
 
 ## Ground rules
 

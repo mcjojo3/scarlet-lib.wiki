@@ -107,5 +107,6 @@ They behave as in 1.21, with a few differences:
 
 - Stat effects (speed, strength, health boost...) are [attribute](Attributes) modifiers, so they show up in attribute values.
 - Invisibility hides completely. Beta has no partial invisibility (see [Visibility](Visibility)).
-- Nausea and glowing are registered (they show and save) but do nothing yet.
+- Nausea warps the view the way a nether portal does (it builds up and fades), without the purple overlay.
+- Glowing entities are drawn at full brightness and cannot be hidden: no `Visibility` rule, invisibility included, applies to them. Beta cannot draw 1.21's outline.
 - Hunger, saturation, luck, unluck, bad omen and hero of the village are missing. Beta has no food meter, luck or raids.

@@ -8,3 +8,4 @@
 - [Body Size](Body-Size)
 - [Visibility](Visibility)
 - [Commands](Commands)
+- [Configuration](Configuration)

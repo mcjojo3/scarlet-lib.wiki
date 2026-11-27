@@ -17,7 +17,7 @@ The value is `(base + Σ add_value) × (1 + Σ add_multiplied_base) × Π (1 + a
 
 | Constant | Id | Default | Acts on |
 | :--- | :--- | ---: | :--- |
-| `MAX_HEALTH` | `generic.max_health` | 20 | max health |
+| `MAX_HEALTH` | `generic.max_health` | 20 | max health; the HUD shows one heart per 2 points (rows stack upward), food and cake need missing health (see [Configuration](Configuration)) |
 | `MOVEMENT_SPEED` | `generic.movement_speed` | 0.1 | walking and swimming acceleration |
 | `ATTACK_DAMAGE` | `generic.attack_damage` | 1 | player melee |
 | `ATTACK_KNOCKBACK` | `generic.attack_knockback` | 0 | player melee |
